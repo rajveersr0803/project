@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajveer | Personal Brand</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #050505;
+    color: #f5f5f5;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(180deg, #000, #0a0a0a);
+}
+
+/* LOGO */
+.logo-img {
+    width: 130px;
+    margin-bottom: 15px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px white); }
+    to { filter: drop-shadow(0 0 20px white); }
+}
+
+header h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #888;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: white;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ccc;
+}
+
+/* CONTAINER */
+.container {
+    width: 85%;
+    margin: auto;
+}
+
+/* CARD */
+.post {
+    background: rgba(20,20,20,0.7);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    margin: 60px 0;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.9);
+    transition: 0.4s;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.post.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.post:hover {
+    transform: scale(1.02);
+}
+
+/* TITLE */
+.section-title {
+    font-size: 30px;
+    margin-bottom: 20px;
+    border-left: 4px solid white;
+    padding-left: 10px;
+}
+
+/* IMAGE GRID */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.image-grid img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+/* IMAGE HOVER */
+.image-grid img:hover {
+    transform: scale(1.08);
+    filter: brightness(1.2);
+}
+
+/* TEXT */
+.post p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #000;
+    color: #666;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <img src="1.png" class="logo-img">
+    <h1>RAJVEER SINGH</h1>
+    <p>Built Different. Becoming Better.</p>
+
+    <!-- YOUR IG LINK ADDED -->
+    <a href="https://instagram.com/rajveersr0803" class="btn" target="_blank">
+        Follow My Journey →
+    </a>
+</header>
+
+<div class="container">
+
+<!-- INTERESTS -->
+<div class="post">
+    <div class="section-title">INTERESTS</div>
+
+    <div class="image-grid">
+        <img src="mypic1.jpg">
+        <img src="mypic2.jpg">
+    </div>
+
+    <p>I’m drawn to power, performance, and precision. Cars, bikes, and builds are more than machines — they represent control and discipline.</p>
+    <p>I respect aggressive designs, luxury builds, JDM culture, and German engineering. I don’t settle for average.</p>
+    <p>I train to build confidence, discipline, and strength. I push myself to improve every day.</p>
+</div>
+
+<!-- CLOTHES -->
+<div class="post">
+    <div class="section-title">CLOTHES</div>
+
+    <div class="image-grid">
+        <img src="mypic3.jpg">
+        <img src="outfit.jpg">
+    </div>
+
+    <p>My style is clean, classy, and simple. I don’t try too hard — confidence speaks louder.</p>
+    <p>Fit, posture, and mindset matter more than expensive brands.</p>
+    <p>I’m improving myself physically to build a stronger presence and confidence.</p>
+</div>
+
+<!-- MATES -->
+<div class="post">
+    <div class="section-title">MATES</div>
+
+    <div class="image-grid">
+        <img src="me-abi.jpg">
+        <img src="me-awish-vina.jpg">
+        <img src="me-ekraj.jpg">
+    </div>
+
+    <p>Abijoth, Parvesh Pal, Ekraj Singh, Darwish, Vina, and Firdaus — my brothers.</p>
+    <p>We stand together no matter what. If one has a problem, we all show up.</p>
+    <p>Loyalty, respect, and unity — that’s what we’re built on.</p>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 Rajveer Singh | Still building. Still improving.</p>
+</footer>
+
+<script>
+const posts = document.querySelectorAll('.post');
+
+window.addEventListener('scroll', () => {
+    posts.forEach(post => {
+        const position = post.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+
+        if(position < screenPosition){
+            post.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
